@@ -3,6 +3,17 @@
 
 const DEFAULT_BASE_URL = 'https://staging-api.alphahuman.xyz';
 
+/** Resolve ALPHAHUMAN_BASE_URL from env when available (e.g. Node). No @types/node required. */
+function getEnvBaseUrl(): string | undefined {
+  try {
+    const g = typeof globalThis !== 'undefined' ? globalThis : (undefined as unknown as Record<string, unknown>);
+    const env = (g as { process?: { env?: Record<string, string | undefined> } })?.process?.env;
+    return env?.ALPHAHUMAN_BASE_URL;
+  } catch {
+    return undefined;
+  }
+}
+
 // ---------- Types ----------
 
 export interface AlphahumanConfig {
@@ -107,7 +118,7 @@ export class AlphahumanMemoryClient {
 
   constructor(config: AlphahumanConfig) {
     if (!config.token || !config.token.trim()) throw new Error('token is required');
-    const baseUrl = config.baseUrl ?? (typeof process !== 'undefined' ? process.env?.ALPHAHUMAN_BASE_URL : undefined) ?? DEFAULT_BASE_URL;
+    const baseUrl = config.baseUrl ?? getEnvBaseUrl() ?? DEFAULT_BASE_URL;
     this.baseUrl = baseUrl.replace(/\/+$/, '');
     this.token = config.token;
   }
