@@ -1,14 +1,14 @@
 // Alphahuman Memory SDK for TypeScript
 // Provides ingestMemory(), readMemory(), and deleteMemory() for the Alphahuman Memory API.
 
-const DEFAULT_BASE_URL = 'https://api.alphahuman.xyz';
+const DEFAULT_BASE_URL = 'https://staging-api.alphahuman.xyz';
 
 // ---------- Types ----------
 
 export interface AlphahumanConfig {
   /** Bearer token (JWT or API key) for authentication */
   token: string;
-  /** Base URL of the Alphahuman backend (default: https://api.alphahuman.xyz) */
+  /** Base URL of the Alphahuman backend. If omitted, uses ALPHAHUMAN_BASE_URL env var or default staging URL */
   baseUrl?: string;
 }
 
@@ -107,7 +107,11 @@ export class AlphahumanMemoryClient {
 
   constructor(config: AlphahumanConfig) {
     if (!config.token || !config.token.trim()) throw new Error('token is required');
-    this.baseUrl = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, '');
+    const baseUrl =
+      (typeof process !== 'undefined' && process.env?.ALPHAHUMAN_BASE_URL) ||
+      config.baseUrl ||
+      DEFAULT_BASE_URL;
+    this.baseUrl = baseUrl.replace(/\/+$/, '');
     this.token = config.token;
   }
 

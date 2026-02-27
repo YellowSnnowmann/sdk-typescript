@@ -2,6 +2,11 @@
 
 TypeScript / JavaScript SDK for the [Alphahuman Memory API](https://alphahuman.xyz).
 
+## Configuration
+
+- **Default base URL:** `https://staging-api.alphahuman.xyz`
+- **Override:** Set the `ALPHAHUMAN_BASE_URL` environment variable (e.g. in `.env` or process env) to use a different API endpoint.
+
 ## Requirements
 
 - Node.js ≥ 18 (uses native `fetch`)
@@ -50,7 +55,7 @@ await client.deleteMemory({ deleteAll: true });
 | Param | Type | Required | Description |
 |-------|------|----------|-------------|
 | `config.token` | `string` | ✓ | JWT or API key |
-| `config.baseUrl` | `string` | | Override API URL (default: `https://api.alphahuman.xyz`) |
+| `config.baseUrl` | `string` | | Override API URL. If omitted, uses `ALPHAHUMAN_BASE_URL` env var (e.g. from `.env`) or `https://staging-api.alphahuman.xyz` |
 
 ### `client.ingestMemory(request)`
 
