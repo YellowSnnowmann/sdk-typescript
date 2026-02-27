@@ -8,7 +8,7 @@ const DEFAULT_BASE_URL = 'https://staging-api.alphahuman.xyz';
 export interface AlphahumanConfig {
   /** Bearer token (JWT or API key) for authentication */
   token: string;
-  /** Base URL of the Alphahuman backend. If omitted, uses ALPHAHUMAN_BASE_URL env var or default staging URL */
+  /** Base URL of the Alphahuman backend. If omitted, uses ALPHAHUMAN_BASE_URL env or default staging URL */
   baseUrl?: string;
 }
 
@@ -107,10 +107,7 @@ export class AlphahumanMemoryClient {
 
   constructor(config: AlphahumanConfig) {
     if (!config.token || !config.token.trim()) throw new Error('token is required');
-    const baseUrl =
-      (typeof process !== 'undefined' && process.env?.ALPHAHUMAN_BASE_URL) ||
-      config.baseUrl ||
-      DEFAULT_BASE_URL;
+    const baseUrl = config.baseUrl ?? (typeof process !== 'undefined' ? process.env?.ALPHAHUMAN_BASE_URL : undefined) ?? DEFAULT_BASE_URL;
     this.baseUrl = baseUrl.replace(/\/+$/, '');
     this.token = config.token;
   }
